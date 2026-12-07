@@ -11,10 +11,22 @@ import '../../shared/widgets/future_view.dart';
 import '../../shared/widgets/progress_ring.dart';
 import '../../shared/widgets/scroll_progress.dart';
 import '../../shared/widgets/section_header.dart';
+import '../athkar_counter/repeat_counter_controller.dart';
+import '../athkar_counter/widgets/repeat_counter.dart';
+import '../audio/widgets/mini_player.dart';
+import '../audio/widgets/passage_audio.dart';
 import '../favorites/favorite_actions.dart';
 import '../favorites/favorites_controller.dart';
+import '../focus_mode/focus_mode_controller.dart';
+import '../focus_mode/focus_strings.dart';
+import '../focus_mode/widgets/focus_controls.dart';
+import '../focus_mode/widgets/focus_mode_body.dart';
 import '../progress/progress_controller.dart';
 import '../settings/settings_controller.dart';
+import '../share/shared_passage.dart';
+import '../share/widgets/share_menu_tiles.dart';
+import '../tafsir/meanings_widgets.dart';
+import '../tafsir/tafsir_sheet.dart';
 import 'widgets/content_widgets.dart';
 import 'widgets/flash_highlight.dart';
 import 'widgets/readable_card.dart';
@@ -35,6 +47,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
   late final Future<Volume> _volume = context.read<ContentRepository>().volume(widget.summary.id);
 
   final _scroll = ScrollController();
+  final _focus = FocusModeController();
   final _targetKey = GlobalKey();
   bool _didJump = false;
 
@@ -44,10 +57,14 @@ class _ReaderScreenState extends State<ReaderScreen> {
   void initState() {
     super.initState();
     context.read<ProgressController>().markOpened(_volumeId);
+    _focus.addListener(_onFocusChanged);
   }
+
+  void _onFocusChanged() => setState(() {});
 
   @override
   void dispose() {
+    _focus.dispose(); // Restores the system bars and releases the wakelock if focus mode is on.
     _scroll.dispose();
     super.dispose();
   }
@@ -70,8 +87,16 @@ class _ReaderScreenState extends State<ReaderScreen> {
     );
   }
 
+  /// Tap on a dhikr said [target] times: counts it, and marks it read (with the usual toast)
+  /// once the count is reached. Tapping a read one un-marks it and restarts its count.
+  void _countRepeat(ItemKey key, int target) {
+    final isRead = context.read<ProgressController>().isRead(key);
+    if (context.read<RepeatCounterController>().advance(key, target, isRead: isRead)) return _toggle(key);
+    if (context.read<SettingsController>().haptics) HapticFeedback.lightImpact();
+  }
+
   /// Long-press menu shared by Quran passages and athkar.
-  Future<void> _showItemMenu(ItemKey key, String copyText) async {
+  Future<void> _showItemMenu(ItemKey key, String copyText, {QuranBlock? passage, SharedPassage? share}) async {
     final favorites = context.read<FavoritesController>();
     final saved = favorites.hasItem(key);
     await showModalBottomSheet<void>(
@@ -100,6 +125,8 @@ class _ReaderScreenState extends State<ReaderScreen> {
                 _copy(copyText);
               },
             ),
+            if (passage != null) TafsirMenuTile(passage: passage),
+            if (share != null) ShareMenuTiles(passage: share, hostContext: context),
             const SizedBox(height: 8),
           ],
         ),
@@ -139,17 +166,26 @@ class _ReaderScreenState extends State<ReaderScreen> {
     final done = context.select<ProgressController, int>((p) => p.readCount(_volumeId));
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.summary.title),
+      appBar: _focus.active ? null : AppBar(
+        title: FittedBox(fit: BoxFit.scaleDown, child: Text(widget.summary.title, maxLines: 1)),
         bottom: ScrollProgressBar(controller: _scroll),
         actions: [
           Padding(
             padding: const EdgeInsetsDirectional.only(end: 4),
-            child: Center(child: ProgressRing(done: done, total: widget.summary.totalItems, size: 34)),
+            child: Center(child: ProgressRing(done: done, total: widget.summary.totalItems, size: 30)),
           ),
+          PlayVolumeButton(volume: _volume, album: widget.summary.title),
           FavoriteVolumeButton(volumeId: _volumeId),
           PopupMenuButton<void>(
             itemBuilder: (_) => [
+              PopupMenuItem(
+                onTap: _focus.enter,
+                child: const ListTile(
+                  leading: Icon(Icons.chrome_reader_mode_outlined),
+                  title: Text(FocusStrings.enter),
+                  contentPadding: EdgeInsets.zero,
+                ),
+              ),
               PopupMenuItem(
                 onTap: _confirmReset,
                 child: const ListTile(
@@ -162,8 +198,12 @@ class _ReaderScreenState extends State<ReaderScreen> {
           ),
         ],
       ),
-      floatingActionButton: BackToTopButton(controller: _scroll, tooltip: AppStrings.backToTop),
-      body: FutureView<Volume>(
+      floatingActionButton: _focus.active
+          ? FocusControls(controller: _focus)
+          : BackToTopButton(controller: _scroll, tooltip: AppStrings.backToTop),
+      floatingActionButtonLocation: _focus.active ? FloatingActionButtonLocation.centerFloat : null,
+      bottomNavigationBar: const RecitationMiniPlayer(),
+      body: FocusModeBody(controller: _focus, scroll: _scroll, child: FutureView<Volume>(
         future: _volume,
         builder: (context, volume) {
           final entries = _buildEntries(volume);
@@ -188,7 +228,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
             ),
           );
         },
-      ),
+      )),
     );
   }
 
@@ -217,22 +257,24 @@ class _ReaderScreenState extends State<ReaderScreen> {
         switch (block) {
           case QuranBlock():
             final key = ItemKey(volumeId: _volumeId, section: s, block: b);
-            entries.add(_Entry((_) => SurahLabel(block: block), key: key));
-            entries.add(_Entry(key: key, isItem: true, (_) => _spaced(ReadableCard(
+            entries.add(_Entry((_) => PassageHeader(itemKey: key, block: block, album: widget.summary.title), key: key));
+            entries.add(_Entry(key: key, isItem: true, (_) => _spaced(NowPlayingFrame(itemKey: key, child: ReadableCard(
                   itemKey: key,
                   onToggle: _toggle,
-                  child: PassageText(block: block),
+                  child: WithMeanings(block: block, child: PassageText(block: block)),
                   onLongPress: () => _showItemMenu(key, 
                     '${block.ayat.map((a) => '${a.text} ﴿${a.number}﴾').join(' ')}\n[${block.surah} - ${block.range}]',
+                    passage: block,
+                    share: SharedPassage.quran(block),
                   ),
-                ))));
+                )))));
           case AtharBlock():
             final key = ItemKey(volumeId: _volumeId, section: s, block: b);
             entries.add(_Entry(key: key, isItem: true, (_) => _spaced(ReadableCard(
                   itemKey: key,
-                  onToggle: _toggle,
-                  onLongPress: () => _showItemMenu(key, block.text),
-                  child: AtharContent(block: block),
+                  onToggle: block.repeat > 1 ? (k) => _countRepeat(k, block.repeat) : _toggle,
+                  onLongPress: () => _showItemMenu(key, block.text, share: SharedPassage.athar(block)),
+                  child: RepeatCounter.wrap(itemKey: key, target: block.repeat, child: AtharContent(block: block)),
                 ))));
           case TextBlock():
             entries.add(_Entry((_) => InfoText(text: block.text, isNote: block.isNote)));

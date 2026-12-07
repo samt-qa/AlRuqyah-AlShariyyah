@@ -29,6 +29,7 @@ sealed class ContentBlock {
           source: json['source'] as String?,
           note: json['note'] as String?,
           isProphetic: json['type'] == 'hadith',
+          repeat: json['repeat'] as int? ?? 1,
         ),
       'note' => TextBlock(json['text'] as String, isNote: true),
       _ => TextBlock(json['text'] as String),
@@ -46,12 +47,15 @@ final class QuranBlock extends ContentBlock {
 
 /// A hadith or supplication (markable as read).
 final class AtharBlock extends ContentBlock {
-  const AtharBlock({required this.text, required this.isProphetic, this.source, this.note});
+  const AtharBlock({required this.text, required this.isProphetic, this.source, this.note, this.repeat = 1});
 
   final String text;
   final String? source;
   final String? note;
   final bool isProphetic;
+
+  /// How many times the dhikr is said (e.g. 3, 7, 100); 1 when the source states no count.
+  final int repeat;
 }
 
 final class TextBlock extends ContentBlock {

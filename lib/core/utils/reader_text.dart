@@ -14,17 +14,21 @@ extension ReaderText on BuildContext {
     return TextScaler.linear(systemFactor * settings.readerScale);
   }
 
+  /// Quran text in the user's chosen Mushaf typeface and line spacing.
   TextStyle get quranStyle => TextStyle(
-        fontFamily: AppFonts.quran,
+        fontFamily: select<SettingsController, QuranFont>((s) => s.quranFont).family,
         fontSize: 24,
-        height: 2.1,
+        height: _readerLineHeight,
         color: palette.readerText,
       );
 
+  /// Athkar / hadith text; follows the same line-spacing setting, set slightly tighter.
   TextStyle get athkarStyle => TextStyle(
         fontFamily: AppFonts.naskh,
         fontSize: 20,
-        height: 1.9,
+        height: _readerLineHeight - SettingsController.athkarLeadingOffset,
         color: palette.readerText,
       );
+
+  double get _readerLineHeight => select<SettingsController, double>((s) => s.readerLineHeight);
 }

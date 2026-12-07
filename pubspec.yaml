@@ -1,7 +1,7 @@
 name: ruqya
 description: "موسوعة الرقية الشرعية — آيات وأذكار الرقية من القرآن والسنة."
 publish_to: 'none'
-version: 0.1.0+1
+version: 1.0.0+1
 
 environment:
   sdk: ^3.14.2
@@ -37,6 +37,7 @@ flutter:
 
   assets:
     - assets/data/
+    - assets/tafsir/
     - assets/icon/app_icon.png
 
   fonts:
@@ -50,6 +51,9 @@ flutter:
     - family: AmiriQuran
       fonts:
         - asset: assets/fonts/AmiriQuran-Regular.ttf
+    - family: ScheherazadeNew
+      fonts:
+        - asset: assets/fonts/ScheherazadeNew-Regular.ttf
     - family: Amiri
       fonts:
         - asset: assets/fonts/Amiri-Regular.ttf

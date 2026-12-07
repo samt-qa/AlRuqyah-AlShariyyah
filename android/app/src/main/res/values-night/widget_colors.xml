@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widget palette (night). Mirrors AppPalette.dark. -->
+<resources>
+    <color name="widget_surface">#18201E</color>
+    <color name="widget_border">#26302D</color>
+    <color name="widget_text">#E8ECE9</color>
+    <color name="widget_text_muted">#A3B1AC</color>
+    <color name="widget_accent">#6FCF9F</color>
+    <color name="widget_gold">#D9B66A</color>
+    <color name="widget_track">#26302D</color>
+</resources>

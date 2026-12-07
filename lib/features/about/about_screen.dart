@@ -5,12 +5,14 @@ import '../../core/theme/app_palette.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/arabic_numbers.dart';
 import '../../shared/widgets/section_header.dart';
+import '../faq/faq_entry_tile.dart';
+import '../tafsir/tafsir_strings.dart';
 
 /// Store-ready "About" copy, kept short and sourced.
 abstract final class _AboutContent {
   static const intro =
       'موسوعة جامعة لآيات الرقية الشرعية والأذكار والأدعية المأثورة من القرآن الكريم '
-      'والسنة النبوية، مرتّبة في ثلاثين موضوعًا، بخط واضح وتصميم مريح للقراءة.';
+      'والسنة النبوية، مرتّبة في موضوعات متعددة، بخط واضح وتصميم مريح للقراءة.';
 
   static const hadith = 'اعْرِضُوا عَلَيَّ رُقَاكُمْ، لَا بَأْسَ بِالرُّقَى مَا لَمْ يَكُنْ فِيهِ شِرْكٌ';
   static const hadithSource = 'رواه مسلم (٢٢٠٠)';
@@ -29,7 +31,7 @@ abstract final class _AboutContent {
   ];
 
   static const sources =
-      'النص القرآني بالرسم العثماني برواية حفص عن عاصم، والأحاديث من الصحيحين والسنن مع ذكر المصدر عند كل نص.';
+      'النص القرآني بالرسم العثماني برواية حفص عن عاصم، والأحاديث من الصحيحين والسنن ومسند أحمد مع ذكر المصدر عند كل نص.';
 }
 
 class AboutScreen extends StatelessWidget {
@@ -87,9 +89,12 @@ class AboutScreen extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: 12),
+          const FaqEntryTile(),
 
           const SectionHeader(title: 'المصادر', icon: Icons.library_books_outlined),
           Text(_AboutContent.sources, style: body),
+          Text(TafsirStrings.attribution, style: caption),
         ],
       ),
     );

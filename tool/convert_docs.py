@@ -14,6 +14,8 @@ import sys
 
 import docx
 
+from repeat_count import annotate_repeats
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS_DIR = os.path.join(ROOT, "docs")
 OUT_DIR = os.path.join(ROOT, "assets", "data")
@@ -21,8 +23,8 @@ OUT_DIR = os.path.join(ROOT, "assets", "data")
 # Home-screen grouping: (group id, title, icon key, [volume numbers]).
 GROUPS = [
     ("essentials", "الرقية الأساسية", "spa", [1, 30, 29]),
-    ("protection", "الأذكار والتحصين", "shield", [27, 13, 26, 24, 25]),
-    ("treatment", "العلاج بالرقية", "healing", [7, 8, 9, 10, 11, 12, 14]),
+    ("protection", "الأذكار والتحصين", "shield", [27, 13, 26, 24, 25, 32]),
+    ("treatment", "العلاج بالرقية", "healing", [7, 8, 9, 10, 11, 12, 14, 31, 33]),
     ("soul", "راحة النفس", "self", [3, 2, 4, 5, 6, 28]),
     ("faith", "معاني إيمانية", "star", [16, 17, 18, 15, 19, 20, 21, 22, 23]),
 ]
@@ -131,6 +133,7 @@ def convert_volume(path: str, number: int) -> dict:
 
     # Per-volume reference notes are identical across volumes: keep them once in meta.json.
     volume["sections"] = [s for s in volume["sections"] if s["kind"] != "references"]
+    annotate_repeats(volume)
     return volume
 
 
@@ -161,7 +164,16 @@ def main() -> int:
         with open(os.path.join(OUT_DIR, f"volume_{number:02d}.json"), "w", encoding="utf-8") as fh:
             json.dump(volumes[number], fh, ensure_ascii=False, separators=(",", ":"))
 
-    grouped = {n for _, _, _, ids in GROUPS for n in ids}
+    # Hand-authored, sourced volumes already in the output schema (tool/extra/volume_NN.json).
+    for path in sorted(glob.glob(os.path.join(ROOT, "tool", "extra", "volume_*.json"))):
+        with open(path, encoding="utf-8") as fh:
+            extra = json.load(fh)
+        annotate_repeats(extra)
+        volumes[extra["id"]] = extra
+        with open(os.path.join(OUT_DIR, f"volume_{extra['id']:02d}.json"), "w", encoding="utf-8") as fh:
+            json.dump(extra, fh, ensure_ascii=False, separators=(",", ":"))
+
+    grouped ={n for _, _, _, ids in GROUPS for n in ids}
     missing = set(volumes) - grouped
     if missing:
         raise SystemExit(f"Volumes not assigned to a group: {sorted(missing)}")

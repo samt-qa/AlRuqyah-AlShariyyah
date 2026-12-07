@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- «آية اليوم / ذكر اليوم» widget -->
+    <string name="widget_daily_name">آية اليوم وذكره</string>
+    <string name="widget_daily_description">آية أو ذكر قصير من الموسوعة يتجدد كل يوم، والضغط عليه يفتح موضعه.</string>
+    <string name="widget_daily_placeholder_label">آية اليوم</string>
+    <string name="widget_daily_placeholder_text">أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ</string>
+    <string name="widget_daily_placeholder_reference">سورة الرعد · الآية ٢٨</string>
+
+    <!-- «تابع القراءة» widget -->
+    <string name="widget_continue_name">تابع القراءة</string>
+    <string name="widget_continue_description">عودة سريعة إلى آخر مجلد قرأته مع نسبة ما أتممته منه.</string>
+    <string name="widget_continue_label">تابع القراءة</string>
+    <string name="widget_continue_empty_title">ابدأ القراءة</string>
+    <string name="widget_continue_empty_progress">افتح أي مجلد ليظهر هنا</string>
+</resources>

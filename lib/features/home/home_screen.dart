@@ -10,6 +10,7 @@ import '../../shared/widgets/section_header.dart';
 import '../about/about_screen.dart';
 import '../progress/progress_controller.dart';
 import '../reader/reader_screen.dart';
+import '../reminders/widgets/daily_plan_card.dart';
 import '../search/search_screen.dart';
 import '../settings/settings_controller.dart';
 import '../settings/settings_screen.dart';
@@ -80,6 +81,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 );
               },
             ),
+            const DailyPlanCard(),
             for (final group in catalog.groups) ...[
               SectionHeader(title: group.title, icon: groupIcon(group.icon)),
               AnimatedSwitcher(

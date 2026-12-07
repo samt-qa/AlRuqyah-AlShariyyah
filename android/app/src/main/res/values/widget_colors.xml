@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widget palette (light). Mirrors AppPalette.light / the app's green seed. -->
+<resources>
+    <color name="widget_surface">#FBF6EA</color>
+    <color name="widget_border">#E6D9BB</color>
+    <color name="widget_text">#1F2A27</color>
+    <color name="widget_text_muted">#5E6B66</color>
+    <color name="widget_accent">#1E6B57</color>
+    <color name="widget_gold">#9C7430</color>
+    <color name="widget_track">#DCE7E1</color>
+</resources>

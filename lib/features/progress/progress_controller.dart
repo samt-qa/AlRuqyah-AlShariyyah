@@ -5,6 +5,9 @@ import '../../data/storage/preferences_store.dart';
 
 export '../../data/models/item_key.dart';
 
+/// Called after a single item's read state changes.
+typedef ItemReadListener = void Function(ItemKey key, bool read);
+
 /// Tracks which items the user marked as read, per volume, and remembers the last volume opened.
 class ProgressController extends ChangeNotifier {
   ProgressController(this._store) : _lastVolumeId = _store.getInt(_kLast);
@@ -36,8 +39,19 @@ class ProgressController extends ChangeNotifier {
   void setRead(ItemKey key, {required bool read}) {
     final set = _read(key.volumeId);
     final changed = read ? set.add(key.localId) : set.remove(key.localId);
-    if (changed) _persist(key.volumeId);
+    if (!changed) return;
+    _persist(key.volumeId);
+    for (final listener in List.of(_itemListeners)) {
+      listener(key, read);
+    }
   }
+
+  final _itemListeners = <ItemReadListener>[];
+
+  /// Observers told whenever a single item is marked or unmarked (e.g. the daily activity log).
+  void addItemListener(ItemReadListener listener) => _itemListeners.add(listener);
+
+  void removeItemListener(ItemReadListener listener) => _itemListeners.remove(listener);
 
   void resetVolume(int volumeId) {
     _read(volumeId).clear();

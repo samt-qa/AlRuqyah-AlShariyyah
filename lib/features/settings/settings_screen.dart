@@ -6,6 +6,14 @@ import '../../core/theme/app_palette.dart';
 import '../../core/utils/arabic_numbers.dart';
 import '../../core/utils/reader_text.dart';
 import '../../shared/widgets/section_header.dart';
+import '../audio/widgets/audio_settings_section.dart';
+import '../backup/backup_section.dart';
+import '../display/widgets/night_schedule_card.dart';
+import '../display/widgets/reader_typography_controls.dart';
+import '../faq/faq_entry_tile.dart';
+import '../reminders/widgets/reminders_section.dart';
+import '../support/support_section.dart';
+import '../tafsir/meanings_widgets.dart';
 import 'settings_controller.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -22,6 +30,8 @@ class SettingsScreen extends StatelessWidget {
         children: [
           const SectionHeader(title: AppStrings.appearance, icon: Icons.palette_outlined),
           _AppearancePicker(selected: settings.appearance, onChanged: settings.setAppearance),
+          const SizedBox(height: 12),
+          const NightScheduleCard(),
           SectionHeader(
             title: AppStrings.fontSizes,
             icon: Icons.format_size_rounded,
@@ -46,12 +56,17 @@ class SettingsScreen extends StatelessWidget {
                     range: SettingsController.appScaleRange,
                     onChanged: settings.setAppScale,
                   ),
+                  const Divider(height: 24),
+                  const ReaderTypographyControls(),
                   const SizedBox(height: 12),
                   const _Preview(),
                 ],
               ),
             ),
           ),
+          const MeaningsSettingsSection(),
+          const RemindersSection(),
+          const AudioSettingsSection(),
           const SectionHeader(title: AppStrings.reading, icon: Icons.chrome_reader_mode_outlined),
           Card(
             clipBehavior: Clip.antiAlias,
@@ -63,6 +78,10 @@ class SettingsScreen extends StatelessWidget {
               subtitle: const Text(AppStrings.tapToMarkHint),
             ),
           ),
+          const BackupSettingsSection(),
+          const SupportSettingsSection(),
+          const SizedBox(height: 12),
+          const FaqEntryTile(),
         ],
       ),
     );
