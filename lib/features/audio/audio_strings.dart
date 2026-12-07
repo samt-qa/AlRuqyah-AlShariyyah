@@ -13,7 +13,10 @@ abstract final class AudioStrings {
   static const downloads = 'التنزيلات';
   static const downloadsHint = 'نزّل التلاوات للاستماع دون اتصال بالإنترنت';
 
-  static const playVolume = 'تشغيل القسم';
+  static const playVolume = 'استمع إلى القسم';
+  static const resume = 'متابعة';
+  static const changeReciter = 'تغيير القارئ';
+  static String volumeSummary(String reciter, int ayat) => '$reciter · ${ayat.toArabicDigits} آية';
   static const playPassage = 'استمع للمقطع';
   static const pause = 'إيقاف مؤقت';
   static const play = 'تشغيل';

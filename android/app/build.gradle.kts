@@ -16,7 +16,7 @@ val keystoreProperties = Properties().apply {
 val hasReleaseKeystore = !keystoreProperties.isEmpty
 
 android {
-    namespace = "com.mawsoaa.ruqya"
+    namespace = "com.samt.ruqya"
     // flutter_local_notifications 23 requires compileSdk 37 (Flutter's default is 36).
     compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
@@ -29,10 +29,7 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.mawsoaa.ruqya"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://flutter.dev/to/review-gradle-config.
+        applicationId = "com.samt.ruqya"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION

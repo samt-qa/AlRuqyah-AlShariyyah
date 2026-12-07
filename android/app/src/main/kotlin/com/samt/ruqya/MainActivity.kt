@@ -1,4 +1,4 @@
-package com.mawsoaa.ruqya
+package com.samt.ruqya
 
 import com.ryanheise.audioservice.AudioServiceActivity
 

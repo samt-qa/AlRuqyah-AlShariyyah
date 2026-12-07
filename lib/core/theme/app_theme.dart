@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../shared/widgets/content_width.dart';
 import 'app_palette.dart';
 
 abstract final class AppFonts {
@@ -72,6 +73,8 @@ abstract final class AppTheme {
         contentPadding: EdgeInsets.symmetric(horizontal: 16),
       ),
       dividerTheme: DividerThemeData(color: palette.cardBorder, space: 1),
+      // Sheets stay a comfortable width on tablets.
+      bottomSheetTheme: const BottomSheetThemeData(constraints: BoxConstraints(maxWidth: ContentWidth.sheet)),
     );
   }
 }

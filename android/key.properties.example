@@ -1,6 +1,6 @@
-# Copy to android/key.properties (git-ignored) to sign release builds with your upload key.
-# storeFile is resolved relative to android/app/.
-storeFile=../upload-keystore.jks
+# Copy to android/key.properties (git-ignored) to sign release builds with the upload key.
+# storeFile may be absolute, or relative to android/app/.
+storeFile=../../signing/ruqya-release.jks
 storePassword=CHANGE_ME
-keyAlias=upload
+keyAlias=ruqya
 keyPassword=CHANGE_ME

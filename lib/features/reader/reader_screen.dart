@@ -1,18 +1,23 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/constants/app_strings.dart';
+import '../../core/theme/app_palette.dart';
+import '../../core/utils/arabic_numbers.dart';
 import '../../data/models/catalog.dart';
 import '../../data/models/volume.dart';
 import '../../data/repositories/content_repository.dart';
 import '../../shared/widgets/app_toast.dart';
+import '../../shared/widgets/content_width.dart';
 import '../../shared/widgets/future_view.dart';
-import '../../shared/widgets/progress_ring.dart';
 import '../../shared/widgets/scroll_progress.dart';
 import '../../shared/widgets/section_header.dart';
 import '../athkar_counter/repeat_counter_controller.dart';
 import '../athkar_counter/widgets/repeat_counter.dart';
+import '../audio/data/recitation_source.dart';
+import '../audio/recitation_controller.dart';
 import '../audio/widgets/mini_player.dart';
 import '../audio/widgets/passage_audio.dart';
 import '../favorites/favorite_actions.dart';
@@ -51,6 +56,11 @@ class _ReaderScreenState extends State<ReaderScreen> {
   final _targetKey = GlobalKey();
   bool _didJump = false;
 
+  /// Cards of the Quran passages, so the reader can follow the recitation.
+  final _passageKeys = <ItemKey, GlobalKey>{};
+  late final RecitationController _recitation = context.read<RecitationController>();
+  ItemKey? _followedKey;
+
   int get _volumeId => widget.summary.id;
 
   @override
@@ -58,15 +68,39 @@ class _ReaderScreenState extends State<ReaderScreen> {
     super.initState();
     context.read<ProgressController>().markOpened(_volumeId);
     _focus.addListener(_onFocusChanged);
+    _followedKey = _recitation.currentKey;
+    _recitation.addListener(_followRecitation);
   }
 
   void _onFocusChanged() => setState(() {});
 
   @override
   void dispose() {
+    _recitation.removeListener(_followRecitation);
     _focus.dispose(); // Restores the system bars and releases the wakelock if focus mode is on.
     _scroll.dispose();
     super.dispose();
+  }
+
+  /// Gently brings the passage being recited into view when it changes, unless the user is
+  /// scrolling, focus mode drives the scroll, or the passage is already fully visible.
+  void _followRecitation() {
+    final key = _recitation.currentKey;
+    if (key == _followedKey) return;
+    _followedKey = key;
+    if (key == null || key.volumeId != _volumeId || _focus.active || !_scroll.hasClients) return;
+    final position = _scroll.position;
+    if (position.isScrollingNotifier.value) return;
+    final box = _passageKeys[key]?.currentContext?.findRenderObject();
+    if (box == null) return;
+
+    final viewport = RenderAbstractViewport.of(box);
+    final alignTop = viewport.getOffsetToReveal(box, 0).offset;
+    final alignBottom = viewport.getOffsetToReveal(box, 1).offset;
+    if (position.pixels >= alignBottom && position.pixels <= alignTop) return;
+    // Leaves room above the card for its surah label and play button.
+    final target = (alignTop - 72).clamp(position.minScrollExtent, position.maxScrollExtent);
+    _scroll.animateTo(target, duration: const Duration(milliseconds: 600), curve: Curves.easeInOutCubic);
   }
 
   void _toggle(ItemKey key) {
@@ -163,18 +197,11 @@ class _ReaderScreenState extends State<ReaderScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final done = context.select<ProgressController, int>((p) => p.readCount(_volumeId));
-
     return Scaffold(
       appBar: _focus.active ? null : AppBar(
-        title: FittedBox(fit: BoxFit.scaleDown, child: Text(widget.summary.title, maxLines: 1)),
+        title: _ReaderTitle(summary: widget.summary),
         bottom: ScrollProgressBar(controller: _scroll),
         actions: [
-          Padding(
-            padding: const EdgeInsetsDirectional.only(end: 4),
-            child: Center(child: ProgressRing(done: done, total: widget.summary.totalItems, size: 30)),
-          ),
-          PlayVolumeButton(volume: _volume, album: widget.summary.title),
           FavoriteVolumeButton(volumeId: _volumeId),
           PopupMenuButton<void>(
             itemBuilder: (_) => [
@@ -213,7 +240,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
           // so the reading bar is precise and jumping to an item is reliable.
           return SingleChildScrollView(
             controller: _scroll,
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 96),
+            padding: ContentWidth.padding(context, top: 4, bottom: 96),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -244,9 +271,15 @@ class _ReaderScreenState extends State<ReaderScreen> {
 
   /// Flattens the volume into entries; [_Entry.key] links a surah label and its card to their item.
   List<_Entry> _buildEntries(Volume volume) {
+    final passages = passagesOf(volume);
     final entries = <_Entry>[
       _Entry((_) => InfoText(text: volume.description)),
       if (volume.intro case final intro?) _Entry((_) => InfoText(text: intro, isNote: true)),
+      if (passages.isNotEmpty)
+        _Entry((_) => Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: PlayVolumeCard(passages: passages, album: widget.summary.title),
+            )),
     ];
 
     for (final (s, section) in volume.sections.indexed) {
@@ -258,7 +291,8 @@ class _ReaderScreenState extends State<ReaderScreen> {
           case QuranBlock():
             final key = ItemKey(volumeId: _volumeId, section: s, block: b);
             entries.add(_Entry((_) => PassageHeader(itemKey: key, block: block, album: widget.summary.title), key: key));
-            entries.add(_Entry(key: key, isItem: true, (_) => _spaced(NowPlayingFrame(itemKey: key, child: ReadableCard(
+            final passageKey = _passageKeys.putIfAbsent(key, GlobalKey.new);
+            entries.add(_Entry(key: key, isItem: true, (_) => _spaced(NowPlayingFrame(key: passageKey, itemKey: key, child: ReadableCard(
                   itemKey: key,
                   onToggle: _toggle,
                   child: WithMeanings(block: block, child: PassageText(block: block)),
@@ -285,6 +319,34 @@ class _ReaderScreenState extends State<ReaderScreen> {
   }
 
   Widget _spaced(Widget child) => Padding(padding: const EdgeInsets.only(bottom: 10), child: child);
+}
+
+/// Volume title (scaled down only when very long) over a small «قرأت ٣ من ٤٩» line.
+class _ReaderTitle extends StatelessWidget {
+  const _ReaderTitle({required this.summary});
+
+  final VolumeSummary summary;
+
+  @override
+  Widget build(BuildContext context) {
+    final done = context.select<ProgressController, int>((p) => p.readCount(summary.id));
+    final theme = Theme.of(context);
+    final complete = summary.totalItems > 0 && done >= summary.totalItems;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        FittedBox(fit: BoxFit.scaleDown, child: Text(summary.title, maxLines: 1)),
+        Text(
+          complete
+              ? AppStrings.readComplete
+              : AppStrings.readProgress(done.toArabicDigits, summary.totalItems.toArabicDigits),
+          style: theme.textTheme.labelMedium?.copyWith(
+            color: complete ? context.palette.readAccent : theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
+      ],
+    );
+  }
 }
 
 /// One row of the reader. [key] ties the surah label and the card of an item together.

@@ -9,6 +9,7 @@ import '../../reader/widgets/content_widgets.dart';
 import '../audio_strings.dart';
 import '../data/recitation_source.dart';
 import '../recitation_controller.dart';
+import 'reciter_tile.dart';
 
 /// Runs a playback request and reports a load failure (e.g. offline without downloads).
 Future<void> _startRecitation(BuildContext context, Future<void> Function(RecitationController) start) async {
@@ -89,29 +90,93 @@ class NowPlayingFrame extends StatelessWidget {
   }
 }
 
-/// App bar action that recites every Quran passage of the volume, in order.
-class PlayVolumeButton extends StatelessWidget {
-  const PlayVolumeButton({super.key, required this.volume, required this.album});
+/// Full-width card at the top of the reader that recites every Quran passage of the volume in
+/// order, then turns into pause / resume while that volume is being recited.
+class PlayVolumeCard extends StatelessWidget {
+  const PlayVolumeCard({super.key, required this.passages, required this.album});
 
-  final Future<Volume> volume;
+  /// Recitable passages of the volume, in reading order (see [passagesOf]); must not be empty.
+  final List<RecitationPassage> passages;
+
+  /// Title of the volume, shown in the media notification.
   final String album;
 
-  Future<void> _play(BuildContext context) async {
-    final passages = passagesOf(await volume);
-    if (!context.mounted) return;
-    if (passages.isEmpty) {
-      AppToast.show(context, AudioStrings.noPassages, icon: Icons.info_outline_rounded);
-      return;
-    }
-    await _startRecitation(context, (c) => c.play(passages, album: album));
-  }
+  int get _volumeId => passages.first.key.volumeId;
 
   @override
   Widget build(BuildContext context) {
-    return IconButton(
-      tooltip: AudioStrings.playVolume,
-      icon: const Icon(Icons.headphones_rounded),
-      onPressed: () => _play(context),
+    final state = context.select<RecitationController, ({bool active, bool playing, bool loading, String reciter})>(
+      (c) {
+        final active = c.currentKey?.volumeId == _volumeId;
+        return (
+          active: active,
+          playing: active && c.isPlaying,
+          loading: active && c.isLoading,
+          reciter: c.reciter.name,
+        );
+      },
+    );
+    final scheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    final ayat = passages.fold<int>(0, (sum, p) => sum + p.block.ayat.length);
+
+    final (icon, title) = state.playing
+        ? (Icons.pause_rounded, AudioStrings.pause)
+        : (Icons.play_arrow_rounded, state.active ? AudioStrings.resume : AudioStrings.playVolume);
+
+    return Card(
+      color: scheme.primaryContainer.withValues(alpha: 0.55),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => state.active
+            ? context.read<RecitationController>().togglePlayPause()
+            : _startRecitation(context, (c) => c.play(passages, album: album)),
+        child: Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(12, 10, 4, 10),
+          child: Row(
+            children: [
+              SizedBox.square(
+                dimension: 48,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    DecoratedBox(
+                      decoration: BoxDecoration(color: scheme.primary, shape: BoxShape.circle),
+                      child: SizedBox.square(
+                        dimension: 48,
+                        child: Icon(icon, color: scheme.onPrimary, size: 30),
+                      ),
+                    ),
+                    if (state.loading)
+                      CircularProgressIndicator(strokeWidth: 2.5, color: scheme.onPrimary.withValues(alpha: 0.8)),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(title, style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+                    const SizedBox(height: 2),
+                    Text(
+                      AudioStrings.volumeSummary(state.reciter, ayat),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+                    ),
+                  ],
+                ),
+              ),
+              IconButton(
+                tooltip: AudioStrings.changeReciter,
+                icon: const Icon(Icons.record_voice_over_outlined),
+                onPressed: () => pickReciter(context),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

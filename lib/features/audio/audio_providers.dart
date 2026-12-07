@@ -11,7 +11,7 @@ import 'recitation_controller.dart';
 
 /// Prepares background playback (media notification, lock-screen controls). Call once in main.
 Future<void> initBackgroundAudio() => JustAudioBackground.init(
-      androidNotificationChannelId: 'com.mawsoaa.ruqya.audio',
+      androidNotificationChannelId: 'com.samt.ruqya.audio',
       androidNotificationChannelName: AudioStrings.notificationChannel,
       androidNotificationOngoing: true,
     );

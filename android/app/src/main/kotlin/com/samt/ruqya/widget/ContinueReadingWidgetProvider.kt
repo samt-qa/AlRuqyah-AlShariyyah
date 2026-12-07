@@ -1,10 +1,10 @@
-package com.mawsoaa.ruqya.widget
+package com.samt.ruqya.widget
 
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.SharedPreferences
 import android.widget.RemoteViews
-import com.mawsoaa.ruqya.R
+import com.samt.ruqya.R
 import es.antonborri.home_widget.HomeWidgetProvider
 
 /**

@@ -4,6 +4,7 @@ import '../../core/constants/app_strings.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/arabic_numbers.dart';
+import '../../shared/widgets/content_width.dart';
 import '../../shared/widgets/section_header.dart';
 import '../faq/faq_entry_tile.dart';
 import '../tafsir/tafsir_strings.dart';
@@ -48,12 +49,12 @@ class AboutScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text(AppStrings.about)),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        padding: ContentWidth.padding(context, top: 8, bottom: 32),
         children: [
           Center(
             child: ClipRRect(
               borderRadius: BorderRadius.circular(24),
-              child: Image.asset('assets/icon/app_icon.png', width: 96, height: 96),
+              child: Image.asset('assets/icon/app_icon_small.png', width: 96, height: 96),
             ),
           ),
           const SizedBox(height: 12),

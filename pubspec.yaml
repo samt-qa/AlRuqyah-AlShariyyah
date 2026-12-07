@@ -38,7 +38,7 @@ flutter:
   assets:
     - assets/data/
     - assets/tafsir/
-    - assets/icon/app_icon.png
+    - assets/icon/app_icon_small.png
 
   fonts:
     - family: Tajawal

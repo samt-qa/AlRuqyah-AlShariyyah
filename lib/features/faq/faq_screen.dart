@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/utils/arabic_numbers.dart';
 import '../../data/search/arabic_normalizer.dart';
+import '../../shared/widgets/content_width.dart';
 import '../../shared/widgets/future_view.dart';
 import '../support/external_link.dart';
 import 'faq_repository.dart';
@@ -46,7 +47,7 @@ class _FaqScreenState extends State<FaqScreen> {
         builder: (context, faq) {
           final items = _filter(faq.items);
           return ListView(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+            padding: ContentWidth.padding(context, top: 8, bottom: 32),
             children: [
               Text(faq.intro, style: theme.textTheme.bodyMedium?.copyWith(height: 1.7)),
               const SizedBox(height: 12),

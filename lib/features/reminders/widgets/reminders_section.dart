@@ -5,7 +5,7 @@ import '../../../data/models/catalog.dart';
 import '../../../data/repositories/content_repository.dart';
 import '../../../shared/widgets/app_toast.dart';
 import '../../../shared/widgets/future_view.dart';
-import '../../../shared/widgets/section_header.dart';
+import '../../../shared/widgets/settings_group.dart';
 import '../reminders_controller.dart';
 import '../reminders_strings.dart';
 
@@ -15,33 +15,24 @@ String formatReminderTime(BuildContext context, Reminder reminder) => MaterialLo
 
 /// «التذكيرات»: toggle, retime, add and delete daily reminders. Used in settings and the plan screen.
 class RemindersSection extends StatelessWidget {
-  const RemindersSection({super.key});
+  const RemindersSection({super.key, this.showTitle = true});
+
+  /// False where the page's app bar already reads «التذكيرات».
+  final bool showTitle;
 
   @override
   Widget build(BuildContext context) {
     final reminders = context.watch<RemindersController>().reminders;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        SectionHeader(
-          title: RemindersStrings.reminders,
-          icon: Icons.notifications_none_rounded,
-          trailing: TextButton.icon(
-            onPressed: () => _addCustom(context),
-            icon: const Icon(Icons.add_rounded),
-            label: const Text(RemindersStrings.addReminder),
-          ),
-        ),
-        Card(
-          clipBehavior: Clip.antiAlias,
-          child: Column(
-            children: [
-              for (final (i, reminder) in reminders.indexed) ...[
-                if (i > 0) const Divider(indent: 16, endIndent: 16),
-                _ReminderTile(reminder: reminder),
-              ],
-            ],
-          ),
+    final primary = Theme.of(context).colorScheme.primary;
+    return SettingsGroup(
+      title: showTitle ? RemindersStrings.reminders : null,
+      icon: Icons.notifications_none_rounded,
+      tiles: [
+        for (final reminder in reminders) _ReminderTile(reminder: reminder),
+        ListTile(
+          leading: Icon(Icons.add_rounded, color: primary),
+          title: Text(RemindersStrings.addReminder, style: TextStyle(color: primary, fontWeight: FontWeight.w700)),
+          onTap: () => _addCustom(context),
         ),
       ],
     );

@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/theme/app_palette.dart';
 import '../../core/utils/arabic_numbers.dart';
+import '../../shared/widgets/content_width.dart';
 import '../../shared/widgets/app_toast.dart';
 import '../../shared/widgets/section_header.dart';
 import 'audio_strings.dart';
@@ -72,7 +73,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text(AudioStrings.downloads)),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        padding: ContentWidth.padding(context, top: 8, bottom: 32),
         children: [
           const Card(clipBehavior: Clip.antiAlias, child: ReciterTile()),
           if (!downloads.isReady)

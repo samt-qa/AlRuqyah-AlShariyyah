@@ -7,11 +7,11 @@ import '../../settings/settings_controller.dart';
 import '../display_strings.dart';
 
 /// Quran typeface picker + reader line-spacing slider, with a live Quran sample.
-/// Lives in the font-size card of the settings screen.
+/// Lives in the font-size card of the «المظهر والخط» settings page.
 class ReaderTypographyControls extends StatelessWidget {
   const ReaderTypographyControls({super.key});
 
-  static const _fontLabels = {
+  static const fontLabels = {
     QuranFont.amiriQuran: DisplayStrings.fontAmiriQuran,
     QuranFont.scheherazade: DisplayStrings.fontScheherazade,
   };
@@ -35,7 +35,7 @@ class ReaderTypographyControls extends StatelessWidget {
             for (final font in QuranFont.values)
               ButtonSegment(
                 value: font,
-                label: Text(_fontLabels[font]!, style: TextStyle(fontFamily: font.family, fontSize: 17)),
+                label: Text(fontLabels[font]!, style: TextStyle(fontFamily: font.family, fontSize: 17)),
               ),
           ],
           selected: {settings.quranFont},

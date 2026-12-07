@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-import '../../shared/widgets/app_toast.dart';
-
 import '../../core/constants/app_strings.dart';
 import '../../data/models/catalog.dart';
 import '../../data/models/volume.dart';
 import '../../data/repositories/content_repository.dart';
+import '../../shared/widgets/app_toast.dart';
+import '../../shared/widgets/content_width.dart';
 import '../../shared/widgets/future_view.dart';
 import '../../shared/widgets/section_header.dart';
 import '../home/widgets/volume_tile.dart';
@@ -32,13 +32,13 @@ class FavoritesScreen extends StatelessWidget {
                 final volumes = favorites.volumes.map(catalog.volumeById).whereType<VolumeSummary>().toList();
                 final items = favorites.items;
                 return ListView(
-                  padding: const EdgeInsets.only(bottom: 24),
+                  padding: ContentWidth.padding(context, bottom: 24),
                   children: [
                     if (volumes.isNotEmpty) ...[
                       const SectionHeader(title: AppStrings.savedVolumes),
                       for (final v in volumes)
                         Card(
-                          margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                          margin: const EdgeInsets.symmetric(vertical: 4),
                           clipBehavior: Clip.antiAlias,
                           child: VolumeTile(volume: v, onTap: () => _open(context, v)),
                         ),
@@ -145,7 +145,7 @@ class _SavedItem extends StatelessWidget {
             child: Icon(Icons.bookmark_remove, color: theme.colorScheme.onErrorContainer),
           ),
           child: Card(
-            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+            margin: const EdgeInsets.symmetric(vertical: 6),
             clipBehavior: Clip.antiAlias,
             child: InkWell(
               onTap: () => _open(context, summary, item: itemKey),

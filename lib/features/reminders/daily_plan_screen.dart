@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../data/models/catalog.dart';
 import '../../data/repositories/content_repository.dart';
+import '../../shared/widgets/content_width.dart';
 import '../../shared/widgets/future_view.dart';
 import '../../shared/widgets/progress_ring.dart';
 import '../../shared/widgets/section_header.dart';
@@ -34,7 +35,7 @@ class _DailyPlanScreenState extends State<DailyPlanScreen> {
       body: FutureView<Catalog>(
         future: _catalog,
         builder: (context, catalog) => ListView(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
+          padding: ContentWidth.padding(context, bottom: 32),
           children: [
             const SectionHeader(title: StreaksStrings.title, icon: Icons.event_available_rounded),
             const StreakSummary(),

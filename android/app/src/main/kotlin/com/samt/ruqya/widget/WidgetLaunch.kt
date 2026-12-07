@@ -1,9 +1,9 @@
-package com.mawsoaa.ruqya.widget
+package com.samt.ruqya.widget
 
 import android.app.PendingIntent
 import android.content.Context
 import android.net.Uri
-import com.mawsoaa.ruqya.MainActivity
+import com.samt.ruqya.MainActivity
 import es.antonborri.home_widget.HomeWidgetLaunchIntent
 
 /** Tap actions shared by the home-screen widgets. */

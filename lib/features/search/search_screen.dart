@@ -10,6 +10,7 @@ import '../../data/models/item_key.dart';
 import '../../data/models/volume.dart';
 import '../../data/repositories/content_repository.dart';
 import '../../data/search/content_search.dart';
+import '../../shared/widgets/content_width.dart';
 import '../reader/reader_screen.dart';
 import '../reader/widgets/content_widgets.dart';
 
@@ -146,7 +147,7 @@ class _SearchScreenState extends State<SearchScreen> {
     return ListView(
       key: const ValueKey('results'),
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+      padding: ContentWidth.padding(context, top: 8, bottom: 32),
       children: [
         if (_loading) const LinearProgressIndicator(minHeight: 2),
         if (r.volumes.isNotEmpty) ...[

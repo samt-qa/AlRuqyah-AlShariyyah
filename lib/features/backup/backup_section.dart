@@ -13,15 +13,13 @@ import 'backup_codec.dart';
 import 'backup_service.dart';
 import 'backup_strings.dart';
 
-/// Settings block «النسخ الاحتياطي»: export all user data to a JSON file, or restore one.
+/// Body of the «النسخ الاحتياطي» settings page: export all user data to a JSON file, or restore one.
 class BackupSettingsSection extends StatelessWidget {
   const BackupSettingsSection({super.key});
 
   @override
   Widget build(BuildContext context) {
     return SettingsGroup(
-      title: BackupStrings.section,
-      icon: Icons.settings_backup_restore_rounded,
       tiles: [
         ListTile(
           leading: const Icon(Icons.upload_file_rounded),

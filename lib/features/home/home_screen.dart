@@ -5,16 +5,15 @@ import '../../core/constants/app_strings.dart';
 import '../../core/utils/group_icons.dart';
 import '../../data/models/catalog.dart';
 import '../../data/repositories/content_repository.dart';
+import '../../shared/widgets/content_width.dart';
 import '../../shared/widgets/future_view.dart';
 import '../../shared/widgets/section_header.dart';
 import '../about/about_screen.dart';
-import '../progress/progress_controller.dart';
 import '../reader/reader_screen.dart';
-import '../reminders/widgets/daily_plan_card.dart';
 import '../search/search_screen.dart';
 import '../settings/settings_controller.dart';
 import '../settings/settings_screen.dart';
-import 'widgets/continue_card.dart';
+import 'widgets/home_shortcuts_card.dart';
 import 'widgets/volume_grid_tile.dart';
 import 'widgets/volume_tile.dart';
 
@@ -64,24 +63,11 @@ class _HomeScreenState extends State<HomeScreen> {
       body: FutureView<Catalog>(
         future: _catalog,
         builder: (context, catalog) => ListView(
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+          padding: ContentWidth.padding(context, top: 12, bottom: 32),
           children: [
-            Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: _SearchBox(onTap: () => _push(const SearchScreen())),
-            ),
-            Selector<ProgressController, int?>(
-              selector: (_, p) => p.lastVolumeId,
-              builder: (context, lastId, _) {
-                final last = lastId == null ? null : catalog.volumeById(lastId);
-                if (last == null) return const SizedBox.shrink();
-                return Padding(
-                  padding: const EdgeInsets.only(top: 8),
-                  child: ContinueCard(volume: last, onTap: () => _openVolume(last)),
-                );
-              },
-            ),
-            const DailyPlanCard(),
+            _SearchBox(onTap: () => _push(const SearchScreen())),
+            const SizedBox(height: 12),
+            HomeShortcutsCard(catalog: catalog, onOpen: _openVolume),
             for (final group in catalog.groups) ...[
               SectionHeader(title: group.title, icon: groupIcon(group.icon)),
               AnimatedSwitcher(

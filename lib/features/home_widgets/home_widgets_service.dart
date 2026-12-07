@@ -15,8 +15,8 @@ import 'home_widgets_strings.dart';
 class HomeWidgetsService {
   HomeWidgetsService(this._repository);
 
-  static const _dailyProvider = 'com.mawsoaa.ruqya.widget.DailyPassageWidgetProvider';
-  static const _continueProvider = 'com.mawsoaa.ruqya.widget.ContinueReadingWidgetProvider';
+  static const _dailyProvider = 'com.samt.ruqya.widget.DailyPassageWidgetProvider';
+  static const _continueProvider = 'com.samt.ruqya.widget.ContinueReadingWidgetProvider';
 
   static const _kDailyPassages = 'daily_passages';
   static const _kContinueVolumeId = 'continue_volume_id';

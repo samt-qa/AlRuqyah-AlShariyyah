@@ -8,6 +8,13 @@ abstract final class AppStrings {
   static const appearance = 'المظهر';
   static const fontSizes = 'حجم الخط';
   static const reading = 'القراءة';
+  static const appearanceAndFont = 'المظهر والخط';
+  static const personalize = 'التخصيص';
+  static const appSection = 'التطبيق';
+  static const readingHint = 'الاهتزاز وترجمة المعاني';
+  static const backupHint = 'احفظ تقدّمك ومفضلتك أو استعدها';
+  static const remindersOff = 'لا توجد تذكيرات مفعّلة';
+  static String remindersOn(String count) => 'التذكيرات المفعّلة: $count';
   static const themeSystem = 'تلقائي';
   static const themeLight = 'فاتح';
   static const themeDark = 'داكن';
@@ -26,6 +33,8 @@ abstract final class AppStrings {
   static const resetProgressConfirm = 'سيُلغى تعليم جميع النصوص المقروءة في هذا القسم.';
   static const cancel = 'إلغاء';
   static const confirm = 'تأكيد';
+  static String readProgress(String done, String total) => 'قرأت $done من $total';
+  static const readComplete = 'أتممت القسم';
   static const progressCleared = 'أُعيد ضبط التقدّم';
   static const copied = 'نُسخ النص';
   static const completed = 'أتممت قراءة هذا القسم، تقبّل الله منك';

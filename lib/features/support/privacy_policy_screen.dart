@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_palette.dart';
+import '../../shared/widgets/content_width.dart';
 import 'app_info.dart';
 import 'external_link.dart';
 import 'support_strings.dart';
@@ -17,7 +18,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text(SupportStrings.privacy)),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        padding: ContentWidth.padding(context, top: 8, bottom: 32),
         children: [
           Text(SupportStrings.privacyIntro, style: body?.copyWith(fontWeight: FontWeight.w700)),
           const SizedBox(height: 12),

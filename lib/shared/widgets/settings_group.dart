@@ -2,20 +2,26 @@ import 'package:material_ui/material_ui.dart';
 
 import 'section_header.dart';
 
-/// A titled settings block: a [SectionHeader] over a card of tiles separated by thin dividers.
+/// A settings block: an optional [SectionHeader] over a card of tiles separated by thin dividers.
+/// Without a [title] (e.g. when the page's app bar already names it) only a small gap precedes the card.
 class SettingsGroup extends StatelessWidget {
-  const SettingsGroup({super.key, required this.title, required this.icon, required this.tiles});
+  const SettingsGroup({super.key, this.title, this.icon, this.trailing, required this.tiles});
 
-  final String title;
-  final IconData icon;
+  final String? title;
+  final IconData? icon;
+  final Widget? trailing;
   final List<Widget> tiles;
 
   @override
   Widget build(BuildContext context) {
+    final title = this.title;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SectionHeader(title: title, icon: icon),
+        if (title != null)
+          SectionHeader(title: title, icon: icon, trailing: trailing)
+        else
+          const SizedBox(height: 12),
         Card(
           clipBehavior: Clip.antiAlias,
           child: Column(

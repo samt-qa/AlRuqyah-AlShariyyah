@@ -8,7 +8,7 @@ import 'external_link.dart';
 import 'privacy_policy_screen.dart';
 import 'support_strings.dart';
 
-/// Settings block «عن التطبيق»: support the developer, share, source code, privacy and version.
+/// Body of the «عن التطبيق» settings page: support the developer, share, source code, privacy and version.
 class SupportSettingsSection extends StatelessWidget {
   const SupportSettingsSection({super.key});
 
@@ -16,8 +16,6 @@ class SupportSettingsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final gold = context.palette.gold;
     return SettingsGroup(
-      title: SupportStrings.section,
-      icon: Icons.info_outline_rounded,
       tiles: [
         ListTile(
           leading: Icon(Icons.volunteer_activism_rounded, color: gold),

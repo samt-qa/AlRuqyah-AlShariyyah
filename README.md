@@ -22,7 +22,9 @@
   <img src="screenshots/tafsir.jpg" width="170" alt="التفسير" />
   <img src="screenshots/share.jpg" width="170" alt="المشاركة كصورة" />
   <img src="screenshots/settings.jpg" width="170" alt="الإعدادات" />
+  <img src="screenshots/dark.jpg" width="170" alt="الوضع الداكن" />
 </p>
+<p align="center"><img src="screenshots/tablet.jpg" width="420" alt="على التابلت" /></p>
 
 ---
 
@@ -31,7 +33,9 @@
 | المنصّة | الرابط |
 |---|---|
 | أندرويد (APK) | **[تحميل أحدث نسخة](https://github.com/samt-qa/AlRuqyah-AlShariyyah/releases/latest/download/AlRuqyah-AlShariyyah.apk)** |
+| أجهزة قديمة (32-bit) | [النسخة armeabi-v7a](https://github.com/samt-qa/AlRuqyah-AlShariyyah/releases/latest/download/AlRuqyah-AlShariyyah-armeabi-v7a.apk) |
 | كل الإصدارات | [صفحة الإصدارات](https://github.com/samt-qa/AlRuqyah-AlShariyyah/releases) |
+| الموقع وسياسة الخصوصية | [samt-qa.github.io/AlRuqyah-AlShariyyah](https://samt-qa.github.io/AlRuqyah-AlShariyyah/) |
 
 > عند التثبيت لأول مرة قد يطلب أندرويد السماح بـ«التثبيت من مصادر غير معروفة» للمتصفح أو مدير الملفات.
 
@@ -50,7 +54,7 @@
 - **مشاركة المقطع كصورة** مزخرفة أو كنص.
 
 **الاستماع**
-- تلاوة كل مقطع أو القسم كاملًا بأصوات ٩ قرّاء، مع **التكرار** (١، ٣، ٧، ∞) و**التشغيل في الخلفية** وأزرار التحكّم من شاشة القفل.
+- زر واضح **«استمع إلى القسم»** أعلى كل قسم، وتلاوة كل مقطع على حدة بأصوات ٩ قرّاء، مع **التكرار** (١، ٣، ٧، ∞) و**التشغيل في الخلفية** وأزرار التحكّم من شاشة القفل.
 - **تنزيل التلاوات** للاستماع دون اتصال.
 
 **العادة اليومية**
@@ -59,10 +63,11 @@
 - **ودجات للشاشة الرئيسية**: «آية/ذكر اليوم» و«تابع القراءة».
 
 **المظهر والخصوصية**
+- تصميم متكيّف مع **الجوال والتابلت** (٧ و١٠ بوصة).
 - فاتح، داكن، وضع قراءة بلون الورق، و**جدولة الوضع الليلي** تلقائيًا.
 - حجم خط النصوص وحجم خط التطبيق كلٌّ على حدة، و**تباعد الأسطر**، واختيار **خط المصحف**.
 - **نسخ احتياطي واستعادة** لكل بياناتك في ملف واحد.
-- **لا إعلانات، لا حسابات، لا جمع لأي بيانات** — كل شيء على جهازك. ([سياسة الخصوصية](store/PRIVACY.md))
+- **لا إعلانات، لا حسابات، لا جمع لأي بيانات** — كل شيء على جهازك. ([سياسة الخصوصية](https://samt-qa.github.io/AlRuqyah-AlShariyyah/privacy.html))
 
 ## 🧱 البنية التقنية
 
@@ -98,7 +103,14 @@ python tool/convert_docs.py     # يتطلب python-docx
 python tool/fetch_tafsir.py     # عند إضافة آيات جديدة
 ```
 
-للتوقيع بمفتاح النشر: انسخ `android/key.properties.example` إلى `android/key.properties` واملأ القيم (لا يُرفع إلى المستودع)، وإلا يُوقَّع الإصدار بمفتاح التطوير.
+للنشر على Google Play (حزمة AAB موقّعة، معرّف الحزمة `com.samt.ruqya`):
+
+```bash
+flutter build appbundle --release --obfuscate --split-debug-info=build/symbols
+flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/symbols
+```
+
+التوقيع يُقرأ من `android/key.properties` (غير مرفوع للمستودع؛ انظر `android/key.properties.example`)، وبدونه يُوقَّع الإصدار بمفتاح التطوير. مواد المتجر كاملة في [`store/`](store/).
 
 ## 🤲 ادعم المشروع
 
