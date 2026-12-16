@@ -2,6 +2,24 @@
 
 > حدّ Google Play لملاحظات الإصدار: ٥٠٠ حرف لكل لغة.
 
+## 1.1.0 (2)
+
+### العربية
+
+```
+• مجموعة جديدة «موضوعات قرآنية» بثمانية أقسام: آيات الوعيد والعذاب، الخلق وعظمة الله، الملائكة، الجن والشياطين، أهل الكتاب، النصر والعزة، الأسرة والأرحام، العلم والحكمة.
+• إضافة أكثر من ٩٦٠ آية إلى أقسام العين والسحر والتحصين والشفاء والصبر والرجاء ودفع الظلم والعفة والرزق.
+• التفسير وترجمة المعاني لجميع الآيات الجديدة.
+```
+
+### English
+
+```
+• New "Quranic themes" group with eight sections: warning and punishment, creation and the greatness of Allah, the angels, jinn and devils, People of the Book, victory and might, family and kinship, knowledge and wisdom.
+• Over 960 verses added to the evil eye, sihr, protection, healing, patience, hope, oppression, chastity and provision sections.
+• Tafsir and translations for all new verses.
+```
+
 ## 1.0.0 (1)
 
 ### العربية

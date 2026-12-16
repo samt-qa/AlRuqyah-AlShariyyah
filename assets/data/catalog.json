@@ -62,8 +62,8 @@
      "id": 13,
      "title": "آيات الحفظ والتحصين",
      "description": "آيات التوحيد والحفظ، مع الأذكار المأثورة في الصباح والمساء والنوم.",
-     "ayatCount": 59,
-     "passageCount": 27,
+     "ayatCount": 99,
+     "passageCount": 65,
      "athkarCount": 13
     },
     {
@@ -109,16 +109,16 @@
      "id": 7,
      "title": "آيات السحر وإبطاله",
      "description": "مواضع السحر في قصة موسى عليه السلام وإبطال الله لكيد السحرة، وسورة الفلق في الاستعاذة من الشر.",
-     "ayatCount": 93,
-     "passageCount": 13,
+     "ayatCount": 244,
+     "passageCount": 131,
      "athkarCount": 10
     },
     {
      "id": 8,
      "title": "آيات العين والحسد",
      "description": "آيات الاستعاذة من الحسد، وتذكّر فضل الله، مع نصوص العين والرقية الثابتة.",
-     "ayatCount": 39,
-     "passageCount": 17,
+     "ayatCount": 291,
+     "passageCount": 183,
      "athkarCount": 10
     },
     {
@@ -157,8 +157,8 @@
      "id": 14,
      "title": "آيات الشفاء من الأمراض",
      "description": "آيات ورد فيها الشفاء أو دعاء المريض، مع الرقى الصحيحة والأخذ بالأسباب الطبية.",
-     "ayatCount": 45,
-     "passageCount": 19,
+     "ayatCount": 108,
+     "passageCount": 70,
      "athkarCount": 12
     },
     {
@@ -251,16 +251,16 @@
      "id": 17,
      "title": "آيات الصبر والفرج",
      "description": "الصبر عبادة عظيمة، وهذه الآيات تجمع الصبر والرجاء في فرج الله.",
-     "ayatCount": 50,
-     "passageCount": 26,
+     "ayatCount": 164,
+     "passageCount": 86,
      "athkarCount": 9
     },
     {
      "id": 18,
      "title": "آيات الرجاء وعدم اليأس",
      "description": "آيات سعة الرحمة وفتح أبواب التوبة والفرج، من غير أمن من مكر الله أو يأس من رحمته.",
-     "ayatCount": 47,
-     "passageCount": 23,
+     "ayatCount": 76,
+     "passageCount": 50,
      "athkarCount": 8
     },
     {
@@ -275,8 +275,8 @@
      "id": 19,
      "title": "آيات دفع الظلم وكيد الأعداء",
      "description": "دعاء الله عند الظلم والخوف، مع التمسك بالعدل وترك الاعتداء.",
-     "ayatCount": 43,
-     "passageCount": 26,
+     "ayatCount": 138,
+     "passageCount": 76,
      "athkarCount": 9
     },
     {
@@ -291,8 +291,8 @@
      "id": 21,
      "title": "آيات العفة وحفظ النفس",
      "description": "آيات حفظ البصر والفرج، ومجاهدة النفس، والتوبة عند الزلل.",
-     "ayatCount": 55,
-     "passageCount": 15,
+     "ayatCount": 178,
+     "passageCount": 107,
      "athkarCount": 9
     },
     {
@@ -307,9 +307,80 @@
      "id": 23,
      "title": "آيات البركة والرزق",
      "description": "آيات الرزق الحلال والإنفاق والاستغفار والتقوى والعمل.",
-     "ayatCount": 37,
-     "passageCount": 28,
+     "ayatCount": 130,
+     "passageCount": 94,
      "athkarCount": 10
+    }
+   ]
+  },
+  {
+   "id": "topics",
+   "title": "موضوعات قرآنية",
+   "icon": "topics",
+   "volumes": [
+    {
+     "id": 35,
+     "title": "آيات الخلق وعظمة الله",
+     "description": "آيات التفكر في خلق السماوات والأرض والإنسان، الدالة على عظمة الخالق وقدرته وتفرده بالخلق والتدبير.",
+     "ayatCount": 497,
+     "passageCount": 90,
+     "athkarCount": 0
+    },
+    {
+     "id": 36,
+     "title": "آيات الملائكة",
+     "description": "ما ورد في القرآن عن الملائكة: خلقهم وصفاتهم وعبادتهم وأعمالهم، وتأييدهم للمؤمنين بإذن الله.",
+     "ayatCount": 147,
+     "passageCount": 55,
+     "athkarCount": 0
+    },
+    {
+     "id": 37,
+     "title": "آيات الجن والشياطين",
+     "description": "ما ورد في القرآن عن الجن والشياطين: خلقهم وتكليفهم، وعداوة الشيطان للإنسان وضعف كيده، والاستعاذة بالله منه.",
+     "ayatCount": 234,
+     "passageCount": 96,
+     "athkarCount": 0
+    },
+    {
+     "id": 34,
+     "title": "آيات الوعيد والعذاب",
+     "description": "آيات الوعيد للكافرين والظالمين، وأوصاف عذاب الآخرة والنار، تذكيرًا بعاقبة المعاصي وتعظيمًا لحدود الله.",
+     "ayatCount": 800,
+     "passageCount": 184,
+     "athkarCount": 0
+    },
+    {
+     "id": 39,
+     "title": "آيات النصر والعزة",
+     "description": "آيات وعد الله عباده بالنصر والفتح، وعزته وقهره فوق عباده، وأخبار نصره لأنبيائه والمؤمنين.",
+     "ayatCount": 316,
+     "passageCount": 176,
+     "athkarCount": 0
+    },
+    {
+     "id": 38,
+     "title": "آيات أهل الكتاب",
+     "description": "آيات خطاب أهل الكتاب ودعوتهم إلى التوحيد، وما قصه القرآن من أخبار بني إسرائيل والنصارى، بيانًا وإقامةً للحجة.",
+     "ayatCount": 362,
+     "passageCount": 85,
+     "athkarCount": 0
+    },
+    {
+     "id": 40,
+     "title": "آيات الأسرة والأرحام",
+     "description": "آيات الزواج والطلاق وصلة الأرحام وبر الوالدين، وما شرعه الله من حقوق وآداب لاستقرار الأسرة.",
+     "ayatCount": 187,
+     "passageCount": 113,
+     "athkarCount": 0
+    },
+    {
+     "id": 41,
+     "title": "آيات العلم والحكمة",
+     "description": "آيات فضل العلم والحكمة، والتعلم والتذكر وتدبر القرآن والإنصات له، والدعاء بزيادة العلم.",
+     "ayatCount": 240,
+     "passageCount": 212,
+     "athkarCount": 0
     }
    ]
   }

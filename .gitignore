@@ -50,3 +50,8 @@ app.*.map.json
 # Release signing (never commit)
 /signing/
 /release/
+
+# Import caches (downloaded sources)
+/tool/.cache/
+# Source PDFs (alroqya.com) used by tool/import_alroqya.py — third-party material, kept local
+/docs/رقية/

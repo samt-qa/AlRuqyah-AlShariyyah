@@ -27,6 +27,7 @@ GROUPS = [
     ("treatment", "العلاج بالرقية", "healing", [7, 8, 9, 10, 11, 12, 14, 31, 33]),
     ("soul", "راحة النفس", "self", [3, 2, 4, 5, 6, 28]),
     ("faith", "معاني إيمانية", "star", [16, 17, 18, 15, 19, 20, 21, 22, 23]),
+    ("topics", "موضوعات قرآنية", "topics", [35, 36, 37, 34, 39, 38, 40, 41]),
 ]
 
 SECTION_KINDS = {
@@ -173,7 +174,23 @@ def main() -> int:
         with open(os.path.join(OUT_DIR, f"volume_{extra['id']:02d}.json"), "w", encoding="utf-8") as fh:
             json.dump(extra, fh, ensure_ascii=False, separators=(",", ":"))
 
-    grouped ={n for _, _, _, ids in GROUPS for n in ids}
+    # Ayat appended to existing volumes (tool/import_alroqya.py). They go at the end of the
+    # volume's first Quran section so the section/block indices of saved progress and
+    # favorites stay valid.
+    supplements_path = os.path.join(ROOT, "tool", "extra", "supplements.json")
+    if os.path.exists(supplements_path):
+        with open(supplements_path, encoding="utf-8") as fh:
+            supplements = json.load(fh)
+        for vid, extra in supplements.items():
+            volume = volumes[int(vid)]
+            section = next(s for s in volume["sections"] if s["kind"] == "quran")
+            if extra["blocks"]:
+                section["blocks"].append({"type": "note", "text": extra["note"]})
+                section["blocks"].extend(extra["blocks"])
+            with open(os.path.join(OUT_DIR, f"volume_{volume['id']:02d}.json"), "w", encoding="utf-8") as fh:
+                json.dump(volume, fh, ensure_ascii=False, separators=(",", ":"))
+
+    grouped = {n for _, _, _, ids in GROUPS for n in ids}
     missing = set(volumes) - grouped
     if missing:
         raise SystemExit(f"Volumes not assigned to a group: {sorted(missing)}")

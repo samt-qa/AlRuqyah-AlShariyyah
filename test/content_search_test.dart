@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ruqya/data/models/volume.dart';
 import 'package:ruqya/data/repositories/content_repository.dart';
 import 'package:ruqya/data/search/arabic_normalizer.dart';
 import 'package:ruqya/data/search/content_search.dart';
@@ -43,6 +44,33 @@ void main() {
         final results = await search.searchAll(query);
         expect(results.volumes.map((v) => v.title), contains(title));
       });
+    }
+  });
+
+  group('Quranic-theme volumes (34–41) are indexed', () {
+    for (final (query, title) in [
+      ('الملائكة', 'آيات الملائكة'),
+      ('أهل الكتاب', 'آيات أهل الكتاب'),
+      ('العلم والحكمة', 'آيات العلم والحكمة'),
+      ('بر الوالدين', 'آيات الأسرة والأرحام'),
+    ]) {
+      test(query, () async {
+        final results = await search.searchAll(query);
+        expect(results.volumes.map((v) => v.title), contains(title));
+      });
+    }
+  });
+
+  test('imported volumes credit their source and carry only Quran and guidance', () async {
+    final repository = ContentRepository();
+    final catalog = await repository.catalog();
+    final topics = catalog.groups.singleWhere((g) => g.id == 'topics');
+    expect(topics.volumes.map((v) => v.id).toSet(), {34, 35, 36, 37, 38, 39, 40, 41});
+    for (final summary in topics.volumes) {
+      final volume = await repository.volume(summary.id);
+      expect(volume.intro, contains('خالد الحبشي'), reason: volume.title);
+      expect(volume.sections.map((s) => s.kind).toSet(), {SectionKind.quran, SectionKind.guidance});
+      expect(summary.ayatCount, greaterThan(100), reason: volume.title);
     }
   });
 

@@ -17,9 +17,9 @@ Authentic Ruqyah verses, athkar & protection duas. Offline, free, with no ads.
 ## Full description
 
 ```
-Ruqyah Encyclopedia (موسوعة الرقية الشرعية) gathers the authentic ruqyah verses, athkar and supplications from the Holy Quran and the Sunnah in one beautifully designed app. Content is organised into thirty-three topics, set in clear Uthmani script, and works completely offline. It is free, with no ads, no sign-up and no tracking.
+Ruqyah Encyclopedia (موسوعة الرقية الشرعية) gathers the authentic ruqyah verses, athkar and supplications from the Holy Quran and the Sunnah in one beautifully designed app. Content is organised into forty-one topics, set in clear Uthmani script, and works completely offline. It is free, with no ads, no sign-up and no tracking.
 
-📖 Thirty-three sections for ruqyah and protection (tahseen)
+📖 Forty-one sections for ruqyah and protection (tahseen)
 • The comprehensive ruqyah
 • Verses of tranquility (sakinah), and for anxiety, sadness and distress
 • Evil eye and envy, breaking magic (sihr), and ruqyah against jinn harm
@@ -28,6 +28,7 @@ Ruqyah Encyclopedia (موسوعة الرقية الشرعية) gathers the authe
 • Morning and evening athkar; duas for sleep, insomnia and nightmares
 • Duas for relief from worry, and comprehensive prophetic supplications
 • How to perform ruqyah: etiquette and rulings
+• Quranic themes: warning and punishment, creation and the greatness of Allah, the angels, jinn and devils, victory and might, family and kinship, knowledge and wisdom
 
 ✨ Features
 • Mark as read: tap a verse or dua to mark it, and track your progress in each section.

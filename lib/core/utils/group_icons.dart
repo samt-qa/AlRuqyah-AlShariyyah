@@ -9,5 +9,6 @@ IconData groupIcon(String key) => switch (key) {
       'healing' => Icons.health_and_safety_rounded, // العلاج بالرقية
       'self' => Icons.favorite_rounded, // راحة النفس
       'star' => Icons.nights_stay_rounded, // معاني إيمانية
+      'topics' => Icons.auto_stories_rounded, // موضوعات قرآنية
       _ => Icons.menu_book_rounded,
     };
