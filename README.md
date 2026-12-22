@@ -6,6 +6,8 @@
 
 **آيات الرقية والأذكار والأدعية من القرآن والسنة — في تطبيق هادئ، مجاني، بلا إعلانات، ويعمل بدون إنترنت.**
 
+[![متوفر على Google Play](https://img.shields.io/badge/Google%20Play-%D9%85%D8%AA%D9%88%D9%81%D8%B1%20%D8%A7%D9%84%D8%A2%D9%86-01875F?style=for-the-badge&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.samt.ruqya)
+![آيفون قريبًا](https://img.shields.io/badge/App%20Store-%D9%82%D8%B1%D9%8A%D8%A8%D9%8B%D8%A7-555555?style=for-the-badge&logo=apple&logoColor=white)
 [![تحميل APK](https://img.shields.io/badge/%D8%AA%D8%AD%D9%85%D9%8A%D9%84-APK-1E6B57?style=for-the-badge&logo=android&logoColor=white)](https://github.com/samt-qa/AlRuqyah-AlShariyyah/releases/latest/download/AlRuqyah-AlShariyyah.apk)
 [![ادعم المشروع](https://img.shields.io/badge/PayPal-%D8%A7%D8%AF%D8%B9%D9%85%20%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/SamtSoftware)
 
@@ -32,6 +34,8 @@
 
 | المنصّة | الرابط |
 |---|---|
+| أندرويد (Google Play) | **[صفحة التطبيق على Google Play](https://play.google.com/store/apps/details?id=com.samt.ruqya)** |
+| آيفون (App Store) | قريبًا إن شاء الله |
 | أندرويد (APK) | **[تحميل أحدث نسخة](https://github.com/samt-qa/AlRuqyah-AlShariyyah/releases/latest/download/AlRuqyah-AlShariyyah.apk)** |
 | أجهزة قديمة (32-bit) | [النسخة armeabi-v7a](https://github.com/samt-qa/AlRuqyah-AlShariyyah/releases/latest/download/AlRuqyah-AlShariyyah-armeabi-v7a.apk) |
 | كل الإصدارات | [صفحة الإصدارات](https://github.com/samt-qa/AlRuqyah-AlShariyyah/releases) |
