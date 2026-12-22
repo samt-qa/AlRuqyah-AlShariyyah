@@ -6,13 +6,14 @@
 
 **آيات الرقية والأذكار والأدعية من القرآن والسنة — في تطبيق هادئ، مجاني، بلا إعلانات، ويعمل بدون إنترنت.**
 
-[![متوفر على Google Play](https://img.shields.io/badge/Google%20Play-%D9%85%D8%AA%D9%88%D9%81%D8%B1%20%D8%A7%D9%84%D8%A2%D9%86-01875F?style=for-the-badge&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.samt.ruqya)
-![آيفون قريبًا](https://img.shields.io/badge/App%20Store-%D9%82%D8%B1%D9%8A%D8%A8%D9%8B%D8%A7-555555?style=for-the-badge&logo=apple&logoColor=white)
-[![تحميل APK](https://img.shields.io/badge/%D8%AA%D8%AD%D9%85%D9%8A%D9%84-APK-1E6B57?style=for-the-badge&logo=android&logoColor=white)](https://github.com/samt-qa/AlRuqyah-AlShariyyah/releases/latest/download/AlRuqyah-AlShariyyah.apk)
-[![ادعم المشروع](https://img.shields.io/badge/PayPal-%D8%A7%D8%AF%D8%B9%D9%85%20%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/SamtSoftware)
+<a href="https://play.google.com/store/apps/details?id=com.samt.ruqya"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/ar_badge_web_generic.png" height="72" alt="احصل عليه من Google Play" /></a>
+
+![آيفون قريبًا](https://img.shields.io/badge/App%20Store-Coming%20soon-555555?style=for-the-badge&logo=apple&logoColor=white)
+[![تحميل APK](https://img.shields.io/badge/Download-APK-1E6B57?style=for-the-badge&logo=android&logoColor=white)](https://github.com/samt-qa/AlRuqyah-AlShariyyah/releases/latest/download/AlRuqyah-AlShariyyah.apk)
+[![ادعم المشروع](https://img.shields.io/badge/PayPal-Support%20the%20project-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/SamtSoftware)
 
 [![CI](https://github.com/samt-qa/AlRuqyah-AlShariyyah/actions/workflows/ci.yml/badge.svg)](https://github.com/samt-qa/AlRuqyah-AlShariyyah/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/samt-qa/AlRuqyah-AlShariyyah?label=%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1)](https://github.com/samt-qa/AlRuqyah-AlShariyyah/releases/latest)
+[![Release](https://img.shields.io/github/v/release/samt-qa/AlRuqyah-AlShariyyah?label=release)](https://github.com/samt-qa/AlRuqyah-AlShariyyah/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 ![Flutter](https://img.shields.io/badge/Flutter-3.50-02569B?logo=flutter)
 
