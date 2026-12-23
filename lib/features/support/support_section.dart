@@ -17,13 +17,14 @@ class SupportSettingsSection extends StatelessWidget {
     final gold = context.palette.gold;
     return SettingsGroup(
       tiles: [
-        ListTile(
-          leading: Icon(Icons.volunteer_activism_rounded, color: gold),
-          title: const Text(SupportStrings.donate, style: TextStyle(fontWeight: FontWeight.w700)),
-          subtitle: const Text(SupportStrings.donateHint),
-          trailing: const Icon(Icons.open_in_new_rounded, size: 18),
-          onTap: () => openExternalLink(context, AppInfo.donate),
-        ),
+        if (AppInfo.showDonate)
+          ListTile(
+            leading: Icon(Icons.volunteer_activism_rounded, color: gold),
+            title: const Text(SupportStrings.donate, style: TextStyle(fontWeight: FontWeight.w700)),
+            subtitle: const Text(SupportStrings.donateHint),
+            trailing: const Icon(Icons.open_in_new_rounded, size: 18),
+            onTap: () => openExternalLink(context, AppInfo.donate),
+          ),
         ListTile(
           leading: const Icon(Icons.share_rounded),
           title: const Text(SupportStrings.shareApp),
@@ -65,7 +66,7 @@ class SupportSettingsSection extends StatelessWidget {
     final box = context.findRenderObject() as RenderBox?;
     return SharePlus.instance.share(
       ShareParams(
-        text: '${SupportStrings.shareMessage}\n${AppInfo.latestRelease}',
+        text: '${SupportStrings.shareMessage}\n${AppInfo.shareLink}',
         sharePositionOrigin: box == null ? null : box.localToGlobal(Offset.zero) & box.size,
       ),
     );

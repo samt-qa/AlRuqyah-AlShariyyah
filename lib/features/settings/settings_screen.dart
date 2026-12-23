@@ -77,10 +77,10 @@ class SettingsScreen extends StatelessWidget {
               ),
             ],
           ),
-          const SettingsGroup(
+          SettingsGroup(
             title: AppStrings.appSection,
             tiles: [
-              SettingsNavTile(
+              const SettingsNavTile(
                 icon: Icons.settings_backup_restore_rounded,
                 title: BackupStrings.section,
                 subtitle: AppStrings.backupHint,
@@ -89,8 +89,9 @@ class SettingsScreen extends StatelessWidget {
               SettingsNavTile(
                 icon: Icons.info_outline_rounded,
                 title: SupportStrings.section,
-                subtitle: '${SupportStrings.donate} · ${SupportStrings.version} ${AppInfo.version}',
-                page: SettingsPage(
+                subtitle: '${AppInfo.showDonate ? '${SupportStrings.donate} · ' : ''}'
+                    '${SupportStrings.version} ${AppInfo.version}',
+                page: const SettingsPage(
                   title: SupportStrings.section,
                   children: [SizedBox(height: 12), FaqEntryTile(), SupportSettingsSection()],
                 ),
