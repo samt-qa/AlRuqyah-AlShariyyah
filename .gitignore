@@ -55,3 +55,7 @@ app.*.map.json
 /tool/.cache/
 # Source PDFs (alroqya.com) used by tool/import_alroqya.py — third-party material, kept local
 /docs/رقية/
+
+# App Store Connect API key settings (never commit)
+asc_api.env
+*.p8

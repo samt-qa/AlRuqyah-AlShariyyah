@@ -1,0 +1,18 @@
+1. PURPOSE AND AUDIENCE
+Ruqyah Encyclopedia is a free Arabic reference app of Quran verses, adhkar (remembrances) and supplications from the Quran and the authentic Sunnah, arranged in 41 sections. It is for Muslims who read these texts daily. The interface is Arabic only (right to left); translations of verse meanings are available in English, Urdu, Indonesian and French.
+
+2. HOW TO USE THE MAIN FEATURES (no login, no account, no purchases)
+- Home: tap any section to open its verses and supplications. Tap a passage to mark it as read; long-press for more options.
+- Each section has a "listen to the section" button at the top. Playback continues in the background and on the lock screen (this is why the audio background mode is declared).
+- Settings: appearance and fonts, translation of meanings, reciter and downloads, daily reminders, backup and restore, and information about the app.
+- Reminders are local notifications, off by default. Permission is requested only when the user turns one on.
+
+3. HEALTH
+The app is a religious reading reference. It makes no diagnosis, takes no measurements and gives no dosage or treatment plan. The About screen, the FAQ and the store description state that ruqyah does not replace seeing a doctor.
+
+4. EXTERNAL SERVICES
+All text works offline. The only network use is streaming or downloading Quran recitations from everyayah.com, when the user asks for it. There is no backend, analytics, advertising, tracking or AI service. All user data stays on the device.
+Links to the source code and issue tracker (GitHub) and to email open outside the app.
+
+5. REGIONAL DIFFERENCES
+None. The app works the same in every region.
